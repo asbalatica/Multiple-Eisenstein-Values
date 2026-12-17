@@ -1,0 +1,45 @@
+.sidebar-brand.centered { align-items: center; }
+.mev-name {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  color: var(--color-foreground-primary);
+  font-size: 1.32rem;
+  font-weight: 650;
+  letter-spacing: -.04em;
+}
+.sidebar-brand .sidebar-brand-text {
+  margin-top: .35rem;
+  font-size: .82rem;
+  text-align: center;
+}
+.sidebar-tree .caption { text-transform: none; letter-spacing: normal; }
+.sidebar-tree .mev-indices {
+  border-top: 1px solid var(--color-background-border);
+  padding-top: .65rem;
+}
+.tab-set {
+  --tabs--label-text: var(--color-foreground-muted);
+  --tabs--label-text--hover: var(--color-brand-primary);
+  --tabs--label-text--active: var(--color-brand-primary);
+  --tabs--label-text--active--hover: var(--color-brand-primary);
+  --tabs--label-border--active: var(--color-brand-primary);
+  --tabs--label-border--active--hover: var(--color-brand-primary);
+  --tabs--border: var(--color-background-border);
+  --tabs--padding-x: .95rem;
+}
+.tab-set > label { padding-top: .45rem; }
+.tab-content .highlight { margin-top: 0; }
+.tab-content .highlight .gp { user-select: none; }
+.tab-content .highlight .go { color: var(--color-foreground-primary); }
+.tab-content .highlight { background: var(--color-background-secondary); }
+.tab-set > input:focus-visible + label { outline: 2px solid var(--color-brand-primary); }
+.math mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: .2em 0; }
+article dl.py dt.sig { overflow-wrap: anywhere; }
+article .toctree-wrapper li { margin: .3em 0; }
+@media (max-width: 480px) {
+  article h1 { font-size: 1.9rem; }
+  article h2 { font-size: 1.55rem; }
+  article dl.py dd { margin-left: .8rem; }
+  .mobile-header .brand { font-size: .85rem; }
+}

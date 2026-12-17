@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sage-multieisenstein"
+version = "0.1.0"
+description = "Level-one critical multiple Eisenstein values for SageMath"
+readme = "README.rst"
+requires-python = ">=3.10"
+dependencies = ["mpmath", "sympy"]
+
+[tool.setuptools]
+packages = ["mev", "mev._kernels"]
+py-modules = ["multiple_eisenstein"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+mev = ["data/*.json.gz"]

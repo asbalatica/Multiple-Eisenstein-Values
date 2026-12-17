@@ -1,0 +1,1542 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="#"><link rel="search" title="Search" href="search.html">
+
+    <link rel="shortcut icon" href="_static/lambda.svg"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 --><title>Index - MultiEisenstein 0.1.0 Reference Manual</title>
+<link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/manual.css?v=f1f67afa" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f0fff;
+  --color-brand-content: #0f0fff;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  --color-brand-primary: #94bfff;
+  --color-brand-content: #94bfff;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  --color-brand-primary: #94bfff;
+  --color-brand-content: #94bfff;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">MultiEisenstein 0.1.0 Reference Manual</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand centered" href="index.html">
+  <span class="mev-name">
+    <img src="_static/lambda.svg" width="31" height="34" alt="">
+    MultiEisenstein
+  </span>
+  <span class="sidebar-brand-text">Version 0.1.0 Reference Manual</span>
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul>
+    <li class="toctree-l1"><a class="reference internal" href="index.html">Home – Reference Manual</a></li>
+  </ul>
+  <ul>
+<li class="toctree-l1"><a class="reference internal" href="conventions.html">Getting started and conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algebra.html">Constructing multiple Eisenstein values</a></li>
+<li class="toctree-l1"><a class="reference internal" href="elements.html">Arithmetic and element methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iterated.html">Iterated Eisenstein moments</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="periods.html">Multizetas, odd words and modular L-values</a></li>
+<li class="toctree-l1"><a class="reference internal" href="native.html">Working with Sage multizetas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="operations.html">Odd derivatives and single-valued lifts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reduction.html">Exact reduction and comparison limits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dual.html">Dual Brunault–Zudilin relations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="moments.html">Bernoulli moments and boundary terms</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="spaces.html">Filtered spaces and quotients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear.html">Coordinates, relations and reduction traces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dimensions.html">Dimensions and Hilbert series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hilbert.html">Computing Hilbert polynomials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="corners.html">The explicit subspace at weights 22 and 24</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated.html">Algebras generated by filtered spaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bases.html">Word bases, symbols and triple constraints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comparison.html">Supplying a comparison matrix</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="numeric.html">Numerical evaluation in Sage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="batch.html">Adaptive integration and batch evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recognition.html">Finding numerical relations</a></li>
+</ul>
+
+  <ul class="mev-indices">
+    <li class="toctree-l1"><a class="reference internal" href="#">Index</a></li>
+    <li class="toctree-l1"><a class="reference internal" href="py-modindex.html">Module index</a></li>
+  </ul>
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          
+<section class="genindex-section">
+  <h1 id="index">Index</h1>
+  <div class="genindex-jumpbox"><a href="#_"><strong>_</strong></a> | <a href="#A"><strong>A</strong></a> | <a href="#B"><strong>B</strong></a> | <a href="#C"><strong>C</strong></a> | <a href="#D"><strong>D</strong></a> | <a href="#E"><strong>E</strong></a> | <a href="#F"><strong>F</strong></a> | <a href="#G"><strong>G</strong></a> | <a href="#H"><strong>H</strong></a> | <a href="#I"><strong>I</strong></a> | <a href="#K"><strong>K</strong></a> | <a href="#L"><strong>L</strong></a> | <a href="#M"><strong>M</strong></a> | <a href="#N"><strong>N</strong></a> | <a href="#O"><strong>O</strong></a> | <a href="#P"><strong>P</strong></a> | <a href="#Q"><strong>Q</strong></a> | <a href="#R"><strong>R</strong></a> | <a href="#S"><strong>S</strong></a> | <a href="#T"><strong>T</strong></a> | <a href="#U"><strong>U</strong></a> | <a href="#V"><strong>V</strong></a> | <a href="#W"><strong>W</strong></a> | <a href="#X"><strong>X</strong></a> | <a href="#Z"><strong>Z</strong></a></div>
+</section>
+<section id="_" class="genindex-section">
+  <h2>_</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="comparison.html#mev.Comparison.__call__">__call__() (Comparison method)</a>
+
+        <ul>
+          <li><a href="hilbert.html#mev.HilbertQuasipolynomial.__call__">(HilbertQuasipolynomial method)</a>
+</li>
+          <li><a href="numeric.html#mev.MultiEisensteinValues.__call__">(MultiEisensteinValues method)</a>
+</li>
+        </ul></li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="A" class="genindex-section">
+  <h2>A</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="generated.html#mev.A">A (class in mev)</a>
+</li>
+        <li><a href="generated.html#mev.GeneratedAlgebra.algebra_generators">algebra_generators() (GeneratedAlgebra method)</a>
+
+        <ul>
+          <li><a href="dimensions.html#mev.algebra_generators">(in module mev)</a>
+</li>
+          <li><a href="algebra.html#mev.MultiEisensteins.algebra_generators">(MultiEisensteins method)</a>
+</li>
+        </ul></li>
+        <li><a href="generated.html#mev.generated.AlgebraPiece">AlgebraPiece (class in mev.generated)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="hilbert.html#mev.analytic_upper">analytic_upper() (in module mev)</a>
+</li>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.antipode">antipode() (MultiEisensteins.Element method)</a>
+
+        <ul>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.Element.antipode">(MultipleEisensteinValues_iterated.Element method)</a>
+</li>
+        </ul></li>
+        <li><a href="linear.html#mev.linear.LinearSpan.append">append() (LinearSpan method)</a>
+</li>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.as_multizeta">as_multizeta() (MultiEisensteins.Element method)</a>
+</li>
+        <li><a href="hilbert.html#mev.HilbertQuasipolynomial.at_weight">at_weight() (HilbertQuasipolynomial method)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="B" class="genindex-section">
+  <h2>B</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="recognition.html#mev.NumericalReduction.basis">basis (NumericalReduction attribute)</a>
+
+        <ul>
+          <li><a href="linear.html#mev.Reduction.basis">(Reduction attribute)</a>
+</li>
+        </ul></li>
+        <li><a href="generated.html#mev.generated.AlgebraPiece.basis">basis() (AlgebraPiece method)</a>
+
+        <ul>
+          <li><a href="spaces.html#mev.spaces.Coradical.basis">(Coradical method)</a>
+</li>
+          <li><a href="generated.html#mev.GeneratedAlgebra.basis">(GeneratedAlgebra method)</a>
+</li>
+          <li><a href="bases.html#mev.basis">(in module mev)</a>
+</li>
+          <li><a href="linear.html#mev.linear.LinearSpan.basis">(LinearSpan method)</a>
+</li>
+          <li><a href="spaces.html#mev.Space.basis">(Space method)</a>
+</li>
+        </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="algebra.html#mev.MultiEisensteins.basis_brown">basis_brown() (MultiEisensteins method)</a>
+</li>
+        <li><a href="algebra.html#mev.MultiEisensteins.basis_data">basis_data() (MultiEisensteins method)</a>
+</li>
+        <li><a href="algebra.html#mev.MultiEisensteins.basis_filtration">basis_filtration() (MultiEisensteins method)</a>
+</li>
+        <li><a href="numeric.html#mev.MultiEisensteinValues.batch">batch() (MultiEisensteinValues method)</a>
+</li>
+        <li><a href="recognition.html#mev.NumericalReduction.bits">bits (NumericalReduction attribute)</a>
+</li>
+        <li><a href="numeric.html#mev.boisan_value">boisan_value() (in module mev)</a>
+</li>
+        <li><a href="spaces.html#mev.Space.bounds">bounds() (Space method)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="C" class="genindex-section">
+  <h2>C</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="generated.html#mev.GeneratedAlgebra.C">C() (GeneratedAlgebra method)</a>
+
+        <ul>
+          <li><a href="spaces.html#mev.Space.C">(Space method)</a>
+</li>
+        </ul></li>
+        <li><a href="spaces.html#mev.calM">calM() (in module mev)</a>
+</li>
+        <li><a href="recognition.html#mev.NumericalReduction.check_bits">check_bits (NumericalReduction attribute)</a>
+</li>
+        <li><a href="numeric.html#mev.clear_numerical_cache">clear_numerical_cache() (in module mev)</a>
+</li>
+        <li><a href="operations.html#mev.coeff_phi">coeff_phi() (in module mev)</a>
+</li>
+        <li><a href="native.html#mev.MultizetaFactors.coefficients">coefficients() (MultizetaFactors method)</a>
+</li>
+        <li><a href="moments.html#mev.collision_polynomials">collision_polynomials() (in module mev)</a>
+</li>
+        <li><a href="comparison.html#mev.Comparison">Comparison (class in mev)</a>
+</li>
+        <li><a href="reduction.html#mev.ComparisonRequired">ComparisonRequired</a>
+</li>
+        <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.composition">composition() (MultipleEisensteinValues_iterated method)</a>
+
+        <ul>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.Element.composition">(MultipleEisensteinValues_iterated.Element method)</a>
+</li>
+        </ul></li>
+        <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.composition_on_basis">composition_on_basis() (MultipleEisensteinValues_iterated method)</a>
+</li>
+        <li><a href="iterated.html#mev.composition_to_iterated">composition_to_iterated() (in module mev)</a>
+</li>
+        <li><a href="recognition.html#mev.NumericalReduction.coordinates">coordinates (NumericalReduction attribute)</a>
+
+        <ul>
+          <li><a href="linear.html#mev.Reduction.coordinates">(Reduction attribute)</a>
+</li>
+        </ul></li>
+        <li><a href="generated.html#mev.generated.AlgebraPiece.coordinates">coordinates() (AlgebraPiece method)</a>
+
+        <ul>
+          <li><a href="spaces.html#mev.spaces.Coradical.coordinates">(Coradical method)</a>
+</li>
+          <li><a href="linear.html#mev.linear.LinearSpan.coordinates">(LinearSpan method)</a>
+</li>
+          <li><a href="elements.html#mev.MultiEisensteins.Element.coordinates">(MultiEisensteins.Element method)</a>
+</li>
+          <li><a href="spaces.html#mev.Space.coordinates">(Space method)</a>
+</li>
+        </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.coproduct">coproduct() (MultiEisensteins.Element method)</a>
+
+        <ul>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.coproduct">(MultipleEisensteinValues_iterated method)</a>
+</li>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.Element.coproduct">(MultipleEisensteinValues_iterated.Element method)</a>
+</li>
+        </ul></li>
+        <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.coproduct_on_basis">coproduct_on_basis() (MultipleEisensteinValues_iterated method)</a>
+</li>
+        <li><a href="spaces.html#mev.spaces.Coradical">Coradical (class in mev.spaces)</a>
+</li>
+        <li><a href="linear.html#mev.linear.LinearSpan.coradical_basis">coradical_basis() (LinearSpan method)</a>
+</li>
+        <li><a href="dimensions.html#mev.coradical_polynomial">coradical_polynomial() (in module mev)</a>
+
+        <ul>
+          <li><a href="algebra.html#mev.MultiEisensteins.coradical_polynomial">(MultiEisensteins method)</a>
+</li>
+          <li><a href="spaces.html#mev.Space.coradical_polynomial">(Space method)</a>
+</li>
+        </ul></li>
+        <li><a href="corners.html#mev.corner_constraints">corner_constraints() (in module mev)</a>
+</li>
+        <li><a href="corners.html#mev.corner_rank">corner_rank() (in module mev)</a>
+</li>
+        <li><a href="reduction.html#mev.correct_word">correct_word() (in module mev)</a>
+</li>
+        <li><a href="dimensions.html#mev.cumulative_cusps">cumulative_cusps() (in module mev)</a>
+</li>
+        <li><a href="dimensions.html#mev.cusp_count">cusp_count() (in module mev)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="D" class="genindex-section">
+  <h2>D</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="spaces.html#mev.D">D() (in module mev)</a>
+
+        <ul>
+          <li><a href="algebra.html#mev.MultiEisensteins.D">(MultiEisensteins method)</a>
+</li>
+          <li><a href="elements.html#mev.MultiEisensteins.Element.D">(MultiEisensteins.Element method)</a>
+</li>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.D">(MultipleEisensteinValues_iterated method)</a>
+</li>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.Element.D">(MultipleEisensteinValues_iterated.Element method)</a>
+</li>
+        </ul></li>
+        <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.D_on_basis">D_on_basis() (MultipleEisensteinValues_iterated method)</a>
+</li>
+        <li><a href="operations.html#mev.D_on_compo">D_on_compo() (in module mev)</a>
+</li>
+        <li><a href="comparison.html#mev.Comparison.degree">degree() (Comparison method)</a>
+
+        <ul>
+          <li><a href="elements.html#mev.MultiEisensteins.Element.degree">(MultiEisensteins.Element method)</a>
+</li>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.Element.degree">(MultipleEisensteinValues_iterated.Element method)</a>
+</li>
+        </ul></li>
+        <li><a href="algebra.html#mev.MultiEisensteins.degree_on_basis">degree_on_basis() (MultiEisensteins method)</a>
+
+        <ul>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.degree_on_basis">(MultipleEisensteinValues_iterated method)</a>
+</li>
+        </ul></li>
+        <li><a href="generated.html#mev.GeneratedAlgebra.degrees">degrees() (GeneratedAlgebra method)</a>
+</li>
+        <li><a href="bases.html#mev.delta_words">delta_words() (in module mev)</a>
+</li>
+        <li><a href="linear.html#mev.linear.LinearSpan.denominator">denominator() (LinearSpan method)</a>
+</li>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.depth">depth() (MultiEisensteins.Element method)</a>
+
+        <ul>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.Element.depth">(MultipleEisensteinValues_iterated.Element method)</a>
+</li>
+        </ul></li>
+        <li><a href="bases.html#mev.depth_matrix">depth_matrix() (in module mev)</a>
+</li>
+        <li><a href="generated.html#mev.generated.AlgebraPiece.dim">dim() (AlgebraPiece method)</a>
+
+        <ul>
+          <li><a href="spaces.html#mev.spaces.Coradical.dim">(Coradical method)</a>
+</li>
+          <li><a href="generated.html#mev.GeneratedAlgebra.dim">(GeneratedAlgebra method)</a>
+</li>
+          <li><a href="spaces.html#mev.Space.dim">(Space method)</a>
+</li>
+        </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="generated.html#mev.generated.AlgebraPiece.dimension">dimension() (AlgebraPiece method)</a>
+
+        <ul>
+          <li><a href="spaces.html#mev.spaces.Coradical.dimension">(Coradical method)</a>
+</li>
+          <li><a href="generated.html#mev.GeneratedAlgebra.dimension">(GeneratedAlgebra method)</a>
+</li>
+          <li><a href="dimensions.html#mev.dimension">(in module mev)</a>
+</li>
+          <li><a href="linear.html#mev.linear.LinearSpan.dimension">(LinearSpan method)</a>
+</li>
+          <li><a href="algebra.html#mev.MultiEisensteins.dimension">(MultiEisensteins method)</a>
+</li>
+          <li><a href="spaces.html#mev.Space.dimension">(Space method)</a>
+</li>
+        </ul></li>
+        <li><a href="reduction.html#mev.DOUBLE_COMPARISON_LIMIT">DOUBLE_COMPARISON_LIMIT (in module mev)</a>
+</li>
+        <li><a href="reduction.html#mev.DOUBLE_TABLE_LIMIT">DOUBLE_TABLE_LIMIT (in module mev)</a>
+</li>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.dual">dual() (MultiEisensteins.Element method)</a>
+
+        <ul>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.dual">(MultipleEisensteinValues_iterated method)</a>
+</li>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.Element.dual">(MultipleEisensteinValues_iterated.Element method)</a>
+</li>
+        </ul></li>
+        <li><a href="moments.html#mev.dual_collision">dual_collision() (in module mev)</a>
+</li>
+        <li><a href="iterated.html#mev.dual_composition">dual_composition() (in module mev)</a>
+</li>
+        <li><a href="dual.html#mev.dual_endpoint">dual_endpoint() (in module mev)</a>
+</li>
+        <li><a href="dual.html#mev.dual_endpoint_relations">dual_endpoint_relations() (in module mev)</a>
+</li>
+        <li><a href="moments.html#mev.dual_faces">dual_faces() (in module mev)</a>
+</li>
+        <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.dual_on_basis">dual_on_basis() (MultipleEisensteinValues_iterated method)</a>
+</li>
+        <li><a href="iterated.html#mev.dual_word">dual_word() (in module mev)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="E" class="genindex-section">
+  <h2>E</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="bases.html#mev.edge_basis">edge_basis() (in module mev)</a>
+
+        <ul>
+          <li><a href="spaces.html#mev.Space.edge_basis">(Space method)</a>
+</li>
+        </ul></li>
+        <li><a href="bases.html#mev.edge_words">edge_words() (in module mev)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="algebra.html#mev.MultiEisensteins.eisenstein">eisenstein() (MultiEisensteins method)</a>
+</li>
+        <li><a href="recognition.html#mev.NumericalReduction.error">error (NumericalReduction attribute)</a>
+</li>
+        <li><a href="numeric.html#mev.evaluate">evaluate() (in module mev)</a>
+</li>
+        <li><a href="linear.html#mev.Reduction.explain">explain() (Reduction method)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="F" class="genindex-section">
+  <h2>F</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="periods.html#mev.F_algebra">F_algebra (class in mev)</a>
+</li>
+        <li><a href="generated.html#mev.GeneratedAlgebra.filtration">filtration() (GeneratedAlgebra method)</a>
+
+        <ul>
+          <li><a href="elements.html#mev.MultiEisensteins.Element.filtration">(MultiEisensteins.Element method)</a>
+</li>
+          <li><a href="spaces.html#mev.Space.filtration">(Space method)</a>
+</li>
+        </ul></li>
+        <li><a href="spaces.html#mev.Space.first_dimension">first_dimension() (Space method)</a>
+</li>
+        <li><a href="batch.html#mev.MEVResult.fourier_cutoff">fourier_cutoff (MEVResult attribute)</a>
+</li>
+        <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.from_composition">from_composition() (MultipleEisensteinValues_iterated method)</a>
+</li>
+        <li><a href="periods.html#mev.from_f_alphabet">from_f_alphabet() (in module mev)</a>
+
+        <ul>
+          <li><a href="algebra.html#mev.MultiEisensteins.from_f_alphabet">(MultiEisensteins method)</a>
+</li>
+        </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="periods.html#mev.from_multizeta">from_multizeta() (in module mev)</a>
+
+        <ul>
+          <li><a href="algebra.html#mev.MultiEisensteins.from_multizeta">(MultiEisensteins method)</a>
+</li>
+        </ul></li>
+        <li><a href="native.html#mev.from_multizeta_polynomial">from_multizeta_polynomial() (in module mev)</a>
+</li>
+        <li><a href="comparison.html#mev.Comparison.from_operators">from_operators() (Comparison class method)</a>
+</li>
+        <li><a href="comparison.html#mev.Comparison.from_periods">from_periods() (Comparison class method)</a>
+</li>
+        <li><a href="comparison.html#mev.Comparison.from_relations">from_relations() (Comparison class method)</a>
+</li>
+        <li><a href="comparison.html#mev.Comparison.from_tests">from_tests() (Comparison class method)</a>
+</li>
+        <li><a href="periods.html#mev.fword">fword() (in module mev)</a>
+
+        <ul>
+          <li><a href="algebra.html#mev.MultiEisensteins.fword">(MultiEisensteins method)</a>
+</li>
+        </ul></li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="G" class="genindex-section">
+  <h2>G</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="generated.html#mev.GeneratedAlgebra">GeneratedAlgebra (class in mev)</a>
+</li>
+        <li><a href="generated.html#mev.GeneratedAlgebra.generator_counts">generator_counts() (GeneratedAlgebra method)</a>
+</li>
+        <li><a href="generated.html#mev.GeneratedAlgebra.gens">gens() (GeneratedAlgebra method)</a>
+</li>
+        <li><a href="generated.html#mev.GeneratedAlgebra.gr">gr() (GeneratedAlgebra method)</a>
+
+        <ul>
+          <li><a href="spaces.html#mev.Space.gr">(Space method)</a>
+</li>
+        </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="linear.html#mev.linear.LinearSpan.graded_dimensions">graded_dimensions() (LinearSpan method)</a>
+
+        <ul>
+          <li><a href="spaces.html#mev.Space.graded_dimensions">(Space method)</a>
+</li>
+        </ul></li>
+        <li><a href="recognition.html#mev.guess_reduction">guess_reduction() (in module mev)</a>
+
+        <ul>
+          <li><a href="spaces.html#mev.Space.guess_reduction">(Space method)</a>
+</li>
+        </ul></li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="H" class="genindex-section">
+  <h2>H</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="algebra.html#mev.MultiEisensteins.half_product">half_product() (MultiEisensteins method)</a>
+
+        <ul>
+          <li><a href="elements.html#mev.MultiEisensteins.Element.half_product">(MultiEisensteins.Element method)</a>
+</li>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.half_product">(MultipleEisensteinValues_iterated method)</a>
+</li>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.Element.half_product">(MultipleEisensteinValues_iterated.Element method)</a>
+</li>
+        </ul></li>
+        <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.half_product_on_basis">half_product_on_basis() (MultipleEisensteinValues_iterated method)</a>
+</li>
+        <li><a href="hilbert.html#mev.hilbert_bound_series">hilbert_bound_series() (in module mev)</a>
+</li>
+        <li><a href="dimensions.html#mev.hilbert_poly">hilbert_poly() (in module mev)</a>
+
+        <ul>
+          <li><a href="algebra.html#mev.MultiEisensteins.hilbert_poly">(MultiEisensteins method)</a>
+</li>
+          <li><a href="spaces.html#mev.Space.hilbert_poly">(Space method)</a>
+</li>
+        </ul></li>
+        <li><a href="generated.html#mev.GeneratedAlgebra.hilbert_polynomial">hilbert_polynomial() (GeneratedAlgebra method)</a>
+
+        <ul>
+          <li><a href="dimensions.html#mev.hilbert_polynomial">(in module mev)</a>
+</li>
+          <li><a href="algebra.html#mev.MultiEisensteins.hilbert_polynomial">(MultiEisensteins method)</a>
+</li>
+          <li><a href="spaces.html#mev.Space.hilbert_polynomial">(Space method)</a>
+</li>
+        </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="hilbert.html#mev.hilbert_polynomial_bounds">hilbert_polynomial_bounds() (in module mev)</a>
+
+        <ul>
+          <li><a href="spaces.html#mev.Space.hilbert_polynomial_bounds">(Space method)</a>
+</li>
+        </ul></li>
+        <li><a href="dimensions.html#mev.hilbert_polynomials">hilbert_polynomials() (in module mev)</a>
+
+        <ul>
+          <li><a href="algebra.html#mev.MultiEisensteins.hilbert_polynomials">(MultiEisensteins method)</a>
+</li>
+          <li><a href="spaces.html#mev.Space.hilbert_polynomials">(Space method)</a>
+</li>
+        </ul></li>
+        <li><a href="hilbert.html#mev.hilbert_quasipolynomial">hilbert_quasipolynomial() (in module mev)</a>
+
+        <ul>
+          <li><a href="spaces.html#mev.Space.hilbert_quasipolynomial">(Space method)</a>
+</li>
+        </ul></li>
+        <li><a href="hilbert.html#mev.hilbert_quasipolynomial_bounds">hilbert_quasipolynomial_bounds() (in module mev)</a>
+</li>
+        <li><a href="generated.html#mev.GeneratedAlgebra.hilbert_series">hilbert_series() (GeneratedAlgebra method)</a>
+
+        <ul>
+          <li><a href="dimensions.html#mev.hilbert_series">(in module mev)</a>
+</li>
+          <li><a href="algebra.html#mev.MultiEisensteins.hilbert_series">(MultiEisensteins method)</a>
+</li>
+          <li><a href="spaces.html#mev.Space.hilbert_series">(Space method)</a>
+</li>
+        </ul></li>
+        <li><a href="hilbert.html#mev.HilbertQuasipolynomial">HilbertQuasipolynomial (class in mev)</a>
+</li>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.homogeneous_component">homogeneous_component() (MultiEisensteins.Element method)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="I" class="genindex-section">
+  <h2>I</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="spaces.html#mev.Space.indecomposables">indecomposables() (Space method)</a>
+</li>
+        <li><a href="batch.html#mev.MEVResult.integration_endpoint">integration_endpoint (MEVResult attribute)</a>
+</li>
+        <li><a href="comparison.html#mev.Comparison.intersection">intersection() (Comparison method)</a>
+</li>
+        <li><a href="dual.html#mev.invariants">invariants() (in module mev)</a>
+</li>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.is_equal">is_equal() (MultiEisensteins.Element method)</a>
+</li>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.is_formally_zero">is_formally_zero() (MultiEisensteins.Element method)</a>
+</li>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.is_identical">is_identical() (MultiEisensteins.Element method)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="recognition.html#mev.NumericalReduction.is_proven">is_proven (NumericalReduction attribute)</a>
+</li>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.is_zero">is_zero() (MultiEisensteins.Element method)</a>
+
+        <ul>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.Element.is_zero">(MultipleEisensteinValues_iterated.Element method)</a>
+</li>
+        </ul></li>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.is_zero_period">is_zero_period() (MultiEisensteins.Element method)</a>
+</li>
+        <li><a href="algebra.html#mev.MultiEisensteins.iterated">iterated() (MultiEisensteins method)</a>
+
+        <ul>
+          <li><a href="elements.html#mev.MultiEisensteins.Element.iterated">(MultiEisensteins.Element method)</a>
+</li>
+        </ul></li>
+        <li><a href="algebra.html#mev.MultiEisensteins.iterated_on_basis">iterated_on_basis() (MultiEisensteins method)</a>
+</li>
+        <li><a href="iterated.html#mev.iterated_to_composition">iterated_to_composition() (in module mev)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="K" class="genindex-section">
+  <h2>K</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="spaces.html#mev.Space.known_subspace">known_subspace() (Space method)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="L" class="genindex-section">
+  <h2>L</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="periods.html#mev.L">L() (in module mev)</a>
+
+        <ul>
+          <li><a href="algebra.html#mev.MultiEisensteins.L">(MultiEisensteins method)</a>
+</li>
+        </ul></li>
+        <li><a href="algebra.html#mev.Lambda">Lambda() (in module mev)</a>
+</li>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.length">length() (MultiEisensteins.Element method)</a>
+
+        <ul>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.Element.length">(MultipleEisensteinValues_iterated.Element method)</a>
+</li>
+        </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="spaces.html#mev.Space.length_polynomial">length_polynomial() (Space method)</a>
+</li>
+        <li><a href="linear.html#mev.linear.LinearSpan">LinearSpan (class in mev.linear)</a>
+</li>
+        <li><a href="linear.html#mev.Reduction.lower">lower (Reduction attribute)</a>
+</li>
+        <li><a href="bases.html#mev.lyndon_basis">lyndon_basis() (in module mev)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="M" class="genindex-section">
+  <h2>M</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="spaces.html#mev.M">M() (in module mev)</a>
+</li>
+        <li><a href="linear.html#mev.linear.LinearSpan.matrix">matrix() (LinearSpan method)</a>
+
+        <ul>
+          <li><a href="spaces.html#mev.Space.matrix">(Space method)</a>
+</li>
+        </ul></li>
+        <li><a href="linear.html#mev.Reduction.method">method (Reduction attribute)</a>
+</li>
+        <li>
+    mev
+
+        <ul>
+          <li><a href="index.html#module-mev">module</a>
+</li>
+        </ul></li>
+        <li><a href="algebra.html#mev.MEV">MEV() (in module mev)</a>
+</li>
+        <li>
+    mev.algebra
+
+        <ul>
+          <li><a href="algebra.html#module-mev.algebra">module</a>
+</li>
+        </ul></li>
+        <li>
+    mev.bases
+
+        <ul>
+          <li><a href="bases.html#module-mev.bases">module</a>
+</li>
+        </ul></li>
+        <li>
+    mev.boisan
+
+        <ul>
+          <li><a href="numeric.html#module-mev.boisan">module</a>
+</li>
+        </ul></li>
+        <li>
+    mev.comparison
+
+        <ul>
+          <li><a href="comparison.html#module-mev.comparison">module</a>
+</li>
+        </ul></li>
+        <li>
+    mev.dimensions
+
+        <ul>
+          <li><a href="dimensions.html#module-mev.dimensions">module</a>
+</li>
+        </ul></li>
+        <li>
+    mev.dual
+
+        <ul>
+          <li><a href="dual.html#module-mev.dual">module</a>
+</li>
+        </ul></li>
+        <li><a href="algebra.html#mev.MEV.from_lists">MEV.from_lists() (in module mev)</a>
+</li>
+        <li>
+    mev.generated
+
+        <ul>
+          <li><a href="generated.html#module-mev.generated">module</a>
+</li>
+        </ul></li>
+        <li>
+    mev.hilbert
+
+        <ul>
+          <li><a href="hilbert.html#module-mev.hilbert">module</a>
+</li>
+        </ul></li>
+        <li>
+    mev.iterated
+
+        <ul>
+          <li><a href="iterated.html#module-mev.iterated">module</a>
+</li>
+        </ul></li>
+        <li>
+    mev.linear
+
+        <ul>
+          <li><a href="linear.html#module-mev.linear">module</a>
+</li>
+        </ul></li>
+        <li>
+    mev.moments
+
+        <ul>
+          <li><a href="moments.html#module-mev.moments">module</a>
+</li>
+        </ul></li>
+        <li>
+    mev.numeric
+
+        <ul>
+          <li><a href="numeric.html#module-mev.numeric">module</a>
+</li>
+        </ul></li>
+        <li>
+    mev.operations
+
+        <ul>
+          <li><a href="operations.html#module-mev.operations">module</a>
+</li>
+        </ul></li>
+        <li>
+    mev.recognition
+
+        <ul>
+          <li><a href="recognition.html#module-mev.recognition">module</a>
+</li>
+        </ul></li>
+        <li>
+    mev.reduction
+
+        <ul>
+          <li><a href="reduction.html#module-mev.reduction">module</a>
+</li>
+        </ul></li>
+        <li>
+    mev.spaces
+
+        <ul>
+          <li><a href="spaces.html#module-mev.spaces">module</a>
+</li>
+        </ul></li>
+        <li>
+    mev.subspaces
+
+        <ul>
+          <li><a href="dimensions.html#module-mev.subspaces">module</a>
+</li>
+        </ul></li>
+        <li>
+    mev.word_basis
+
+        <ul>
+          <li><a href="bases.html#module-mev.word_basis">module</a>
+</li>
+        </ul></li>
+        <li>
+    mev.zetas
+
+        <ul>
+          <li><a href="periods.html#module-mev.zetas">module</a>
+</li>
+        </ul></li>
+        <li><a href="iterated.html#mev.MEV_iterated">MEV_iterated() (in module mev)</a>
+</li>
+        <li><a href="batch.html#mev.MEVResult">MEVResult (class in mev)</a>
+</li>
+        <li><a href="algebra.html#mev.MEVs">MEVs (class in mev)</a>
+</li>
+        <li><a href="iterated.html#mev.MEVs_iterated">MEVs_iterated (class in mev)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="spaces.html#mev.Mfil">Mfil() (in module mev)</a>
+</li>
+        <li><a href="iterated.html#mev.minimize_term">minimize_term() (in module mev)</a>
+</li>
+        <li><a href="numeric.html#mev.modular_l_value">modular_l_value() (in module mev)</a>
+</li>
+        <li>
+    module
+
+        <ul>
+          <li><a href="index.html#module-mev">mev</a>
+</li>
+          <li><a href="algebra.html#module-mev.algebra">mev.algebra</a>
+</li>
+          <li><a href="bases.html#module-mev.bases">mev.bases</a>
+</li>
+          <li><a href="numeric.html#module-mev.boisan">mev.boisan</a>
+</li>
+          <li><a href="comparison.html#module-mev.comparison">mev.comparison</a>
+</li>
+          <li><a href="dimensions.html#module-mev.dimensions">mev.dimensions</a>
+</li>
+          <li><a href="dual.html#module-mev.dual">mev.dual</a>
+</li>
+          <li><a href="generated.html#module-mev.generated">mev.generated</a>
+</li>
+          <li><a href="hilbert.html#module-mev.hilbert">mev.hilbert</a>
+</li>
+          <li><a href="iterated.html#module-mev.iterated">mev.iterated</a>
+</li>
+          <li><a href="linear.html#module-mev.linear">mev.linear</a>
+</li>
+          <li><a href="moments.html#module-mev.moments">mev.moments</a>
+</li>
+          <li><a href="numeric.html#module-mev.numeric">mev.numeric</a>
+</li>
+          <li><a href="operations.html#module-mev.operations">mev.operations</a>
+</li>
+          <li><a href="recognition.html#module-mev.recognition">mev.recognition</a>
+</li>
+          <li><a href="reduction.html#module-mev.reduction">mev.reduction</a>
+</li>
+          <li><a href="spaces.html#module-mev.spaces">mev.spaces</a>
+</li>
+          <li><a href="dimensions.html#module-mev.subspaces">mev.subspaces</a>
+</li>
+          <li><a href="bases.html#module-mev.word_basis">mev.word_basis</a>
+</li>
+          <li><a href="periods.html#module-mev.zetas">mev.zetas</a>
+</li>
+        </ul></li>
+        <li><a href="moments.html#mev.moment">moment() (in module mev)</a>
+</li>
+        <li><a href="generated.html#mev.generated.AlgebraPiece.monomials">monomials() (AlgebraPiece method)</a>
+</li>
+        <li><a href="algebra.html#mev.MultiEisenstein">MultiEisenstein() (in module mev)</a>
+</li>
+        <li><a href="algebra.html#mev.MultiEisenstein.from_lists">MultiEisenstein.from_lists() (in module mev)</a>
+</li>
+        <li><a href="iterated.html#mev.MultiEisenstein_iterated">MultiEisenstein_iterated() (in module mev)</a>
+</li>
+        <li><a href="algebra.html#mev.MultiEisensteins">MultiEisensteins (class in mev)</a>
+</li>
+        <li><a href="elements.html#mev.MultiEisensteins.Element">MultiEisensteins.Element (class in mev)</a>
+</li>
+        <li><a href="iterated.html#mev.MultiEisensteins_iterated">MultiEisensteins_iterated (class in mev)</a>
+</li>
+        <li><a href="numeric.html#mev.MultiEisensteinValues">MultiEisensteinValues (class in mev)</a>
+</li>
+        <li><a href="batch.html#mev.multiple_eisenstein_value">multiple_eisenstein_value() (in module mev)</a>
+</li>
+        <li><a href="batch.html#mev.multiple_eisenstein_values">multiple_eisenstein_values() (in module mev)</a>
+</li>
+        <li><a href="batch.html#mev.multiple_zeta_batch">multiple_zeta_batch() (in module mev)</a>
+</li>
+        <li><a href="algebra.html#mev.MultipleEisensteinValue">MultipleEisensteinValue() (in module mev)</a>
+</li>
+        <li><a href="algebra.html#mev.MultipleEisensteinValues">MultipleEisensteinValues (class in mev)</a>
+</li>
+        <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated">MultipleEisensteinValues_iterated (class in mev)</a>
+</li>
+        <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.Element">MultipleEisensteinValues_iterated.Element (class in mev)</a>
+</li>
+        <li><a href="periods.html#mev.MultiZeta">MultiZeta() (in module mev)</a>
+</li>
+        <li><a href="periods.html#mev.Multizeta">Multizeta() (in module mev)</a>
+</li>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.multizeta_coefficients">multizeta_coefficients() (MultiEisensteins.Element method)</a>
+</li>
+        <li><a href="native.html#mev.multizeta_polynomial">multizeta_polynomial() (in module mev)</a>
+</li>
+        <li><a href="native.html#mev.MultizetaFactors">MultizetaFactors (class in mev)</a>
+</li>
+        <li><a href="periods.html#mev.MultiZetas">MultiZetas (class in mev)</a>
+</li>
+        <li><a href="periods.html#mev.Multizetas">Multizetas (class in mev)</a>
+</li>
+        <li><a href="periods.html#mev.MultiZetas_iterated">MultiZetas_iterated (class in mev)</a>
+</li>
+        <li><a href="periods.html#mev.Multizetas_iterated">Multizetas_iterated (class in mev)</a>
+</li>
+        <li><a href="periods.html#mev.MultizetaValues">MultizetaValues (class in mev)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="N" class="genindex-section">
+  <h2>N</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.n">n() (MultiEisensteins.Element method)</a>
+
+        <ul>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.Element.n">(MultipleEisensteinValues_iterated.Element method)</a>
+</li>
+        </ul></li>
+        <li><a href="reduction.html#mev.NotInSpace">NotInSpace</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.numerical_approx">numerical_approx() (MultiEisensteins.Element method)</a>
+
+        <ul>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.Element.numerical_approx">(MultipleEisensteinValues_iterated.Element method)</a>
+</li>
+        </ul></li>
+        <li><a href="spaces.html#mev.Space.numerical_values">numerical_values() (Space method)</a>
+</li>
+        <li><a href="recognition.html#mev.NumericalReduction">NumericalReduction (class in mev)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="O" class="genindex-section">
+  <h2>O</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="operations.html#mev.odd_derivative">odd_derivative() (in module mev)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="algebra.html#mev.MultiEisensteins.one_basis">one_basis() (MultiEisensteins method)</a>
+
+        <ul>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.one_basis">(MultipleEisensteinValues_iterated method)</a>
+</li>
+        </ul></li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="P" class="genindex-section">
+  <h2>P</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="spaces.html#mev.P">P() (in module mev)</a>
+</li>
+        <li><a href="moments.html#mev.pair_primitive">pair_primitive() (in module mev)</a>
+</li>
+        <li><a href="numeric.html#mev.MultiEisensteinValues.pari_eval">pari_eval() (MultiEisensteinValues method)</a>
+</li>
+        <li><a href="algebra.html#mev.MultiEisensteins.phi">phi() (MultiEisensteins method)</a>
+
+        <ul>
+          <li><a href="elements.html#mev.MultiEisensteins.Element.phi">(MultiEisensteins.Element method)</a>
+</li>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.phi">(MultipleEisensteinValues_iterated method)</a>
+</li>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.Element.phi">(MultipleEisensteinValues_iterated.Element method)</a>
+</li>
+        </ul></li>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.phi_as_vector">phi_as_vector() (MultiEisensteins.Element method)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.phi_extended">phi_extended() (MultipleEisensteinValues_iterated method)</a>
+</li>
+        <li><a href="operations.html#mev.phi_on_basis">phi_on_basis() (in module mev)</a>
+</li>
+        <li><a href="operations.html#mev.phi_on_multiplicative_basis">phi_on_multiplicative_basis() (in module mev)</a>
+</li>
+        <li><a href="hilbert.html#mev.HilbertQuasipolynomial.piece">piece() (HilbertQuasipolynomial method)</a>
+</li>
+        <li><a href="hilbert.html#mev.HilbertQuasipolynomial.pieces">pieces() (HilbertQuasipolynomial method)</a>
+</li>
+        <li><a href="batch.html#mev.MEVResult.precision_delta">precision_delta (MEVResult attribute)</a>
+</li>
+        <li><a href="algebra.html#mev.MultiEisensteins.product_on_basis">product_on_basis() (MultiEisensteins method)</a>
+
+        <ul>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.product_on_basis">(MultipleEisensteinValues_iterated method)</a>
+</li>
+        </ul></li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="Q" class="genindex-section">
+  <h2>Q</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="spaces.html#mev.Q">Q() (in module mev)</a>
+</li>
+        <li><a href="spaces.html#mev.QD">QD() (in module mev)</a>
+</li>
+        <li><a href="spaces.html#mev.Qind">Qind() (in module mev)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="spaces.html#mev.QP">QP() (in module mev)</a>
+</li>
+        <li><a href="spaces.html#mev.QS">QS() (in module mev)</a>
+</li>
+        <li><a href="spaces.html#mev.Space.quotient">quotient() (Space method)</a>
+</li>
+        <li><a href="spaces.html#mev.QZ">QZ() (in module mev)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="R" class="genindex-section">
+  <h2>R</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="generated.html#mev.generated.AlgebraPiece.reduce">reduce() (AlgebraPiece method)</a>
+
+        <ul>
+          <li><a href="spaces.html#mev.spaces.Coradical.reduce">(Coradical method)</a>
+</li>
+          <li><a href="linear.html#mev.linear.LinearSpan.reduce">(LinearSpan method)</a>
+</li>
+          <li><a href="elements.html#mev.MultiEisensteins.Element.reduce">(MultiEisensteins.Element method)</a>
+</li>
+          <li><a href="spaces.html#mev.Space.reduce">(Space method)</a>
+</li>
+        </ul></li>
+        <li><a href="reduction.html#mev.reduce_double">reduce_double() (in module mev)</a>
+</li>
+        <li><a href="periods.html#mev.reduce_multizetas">reduce_multizetas() (in module mev)</a>
+</li>
+        <li><a href="bases.html#mev.reduce_to_basis">reduce_to_basis() (in module mev)</a>
+
+        <ul>
+          <li><a href="elements.html#mev.MultiEisensteins.Element.reduce_to_basis">(MultiEisensteins.Element method)</a>
+</li>
+        </ul></li>
+        <li><a href="spaces.html#mev.Space.reduce_to_words">reduce_to_words() (Space method)</a>
+</li>
+        <li><a href="reduction.html#mev.reduce_Z">reduce_Z() (in module mev)</a>
+
+        <ul>
+          <li><a href="elements.html#mev.MultiEisensteins.Element.reduce_Z">(MultiEisensteins.Element method)</a>
+</li>
+        </ul></li>
+        <li><a href="linear.html#mev.Reduction">Reduction (class in mev)</a>
+</li>
+        <li><a href="generated.html#mev.generated.AlgebraPiece.reduction">reduction() (AlgebraPiece method)</a>
+
+        <ul>
+          <li><a href="linear.html#mev.linear.LinearSpan.reduction">(LinearSpan method)</a>
+</li>
+          <li><a href="spaces.html#mev.Space.reduction">(Space method)</a>
+</li>
+        </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="linear.html#mev.linear.LinearSpan.relations">relations() (LinearSpan method)</a>
+
+        <ul>
+          <li><a href="spaces.html#mev.Space.relations">(Space method)</a>
+</li>
+        </ul></li>
+        <li><a href="numeric.html#mev.MultiEisensteinValues.reset">reset() (MultiEisensteinValues method)</a>
+</li>
+        <li><a href="recognition.html#mev.NumericalReduction.residual">residual() (NumericalReduction method)</a>
+
+        <ul>
+          <li><a href="linear.html#mev.Reduction.residual">(Reduction method)</a>
+</li>
+        </ul></li>
+        <li><a href="recognition.html#mev.NumericalReduction.result">result (NumericalReduction attribute)</a>
+
+        <ul>
+          <li><a href="linear.html#mev.Reduction.result">(Reduction attribute)</a>
+</li>
+        </ul></li>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.reversal">reversal() (MultiEisensteins.Element method)</a>
+
+        <ul>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.reversal">(MultipleEisensteinValues_iterated method)</a>
+</li>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.Element.reversal">(MultipleEisensteinValues_iterated.Element method)</a>
+</li>
+        </ul></li>
+        <li><a href="operations.html#mev.rho_inverse">rho_inverse() (in module mev)</a>
+</li>
+        <li><a href="operations.html#mev.rho_matrix_inverse">rho_matrix_inverse() (in module mev)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="S" class="genindex-section">
+  <h2>S</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="spaces.html#mev.S">S() (in module mev)</a>
+</li>
+        <li><a href="periods.html#mev.SAGE_MAX_WEIGHT">SAGE_MAX_WEIGHT (in module mev)</a>
+</li>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.shuffle">shuffle() (MultiEisensteins.Element method)</a>
+</li>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.simplify">simplify() (MultiEisensteins.Element method)</a>
+
+        <ul>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.Element.simplify">(MultipleEisensteinValues_iterated.Element method)</a>
+</li>
+        </ul></li>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.simplify_dual">simplify_dual() (MultiEisensteins.Element method)</a>
+</li>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.simplify_full">simplify_full() (MultiEisensteins.Element method)</a>
+
+        <ul>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.Element.simplify_full">(MultipleEisensteinValues_iterated.Element method)</a>
+</li>
+        </ul></li>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.single_valued">single_valued() (MultiEisensteins.Element method)</a>
+</li>
+        <li><a href="operations.html#mev.single_valued_coefficients">single_valued_coefficients() (in module mev)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="algebra.html#mev.MultiEisensteins.some_elements">some_elements() (MultiEisensteins method)</a>
+</li>
+        <li><a href="recognition.html#mev.NumericalReduction.source">source (NumericalReduction attribute)</a>
+
+        <ul>
+          <li><a href="linear.html#mev.Reduction.source">(Reduction attribute)</a>
+</li>
+        </ul></li>
+        <li><a href="spaces.html#mev.Space">Space (class in mev)</a>
+</li>
+        <li><a href="comparison.html#mev.Comparison.space">space() (Comparison method)</a>
+
+        <ul>
+          <li><a href="algebra.html#mev.MultiEisensteins.space">(MultiEisensteins method)</a>
+</li>
+        </ul></li>
+        <li><a href="comparison.html#mev.Comparison.span">span() (Comparison method)</a>
+
+        <ul>
+          <li><a href="linear.html#mev.span">(in module mev)</a>
+</li>
+        </ul></li>
+        <li><a href="linear.html#mev.Reduction.steps">steps (Reduction attribute)</a>
+</li>
+        <li><a href="comparison.html#mev.Comparison.subspace">subspace() (Comparison method)</a>
+</li>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.symbol">symbol() (MultiEisensteins.Element method)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="T" class="genindex-section">
+  <h2>T</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reduction.html#mev.TABLE_LIMIT">TABLE_LIMIT (in module mev)</a>
+</li>
+        <li><a href="linear.html#mev.Reduction.terms">terms() (Reduction method)</a>
+</li>
+        <li><a href="native.html#mev.MultizetaFactors.to_mev">to_mev() (MultizetaFactors method)</a>
+</li>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.to_multizeta">to_multizeta() (MultiEisensteins.Element method)</a>
+</li>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.to_sage_multizeta">to_sage_multizeta() (MultiEisensteins.Element method)</a>
+</li>
+        <li><a href="bases.html#mev.top_basis">top_basis() (in module mev)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="spaces.html#mev.Space.top_dimension">top_dimension() (Space method)</a>
+</li>
+        <li><a href="hilbert.html#mev.top_polynomial">top_polynomial() (in module mev)</a>
+
+        <ul>
+          <li><a href="spaces.html#mev.Space.top_polynomial">(Space method)</a>
+</li>
+        </ul></li>
+        <li><a href="generated.html#mev.GeneratedAlgebra.transcendence_degree">transcendence_degree() (GeneratedAlgebra method)</a>
+</li>
+        <li><a href="bases.html#mev.triple_constraints">triple_constraints() (in module mev)</a>
+</li>
+        <li><a href="dimensions.html#mev.triple_ranks">triple_ranks() (in module mev)</a>
+</li>
+        <li><a href="batch.html#mev.MEVResult.truncation_bound">truncation_bound (MEVResult attribute)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="U" class="genindex-section">
+  <h2>U</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="numeric.html#mev.MultiEisensteinValues.update">update() (MultiEisensteinValues method)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="V" class="genindex-section">
+  <h2>V</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="batch.html#mev.MEVResult.value">value (MEVResult attribute)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="numeric.html#mev.Values">Values (in module mev)</a>
+</li>
+        <li><a href="linear.html#mev.Reduction.verify">verify() (Reduction method)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="W" class="genindex-section">
+  <h2>W</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="dimensions.html#mev.walk_bound">walk_bound() (in module mev)</a>
+</li>
+        <li><a href="dimensions.html#mev.walk_profile">walk_profile() (in module mev)</a>
+</li>
+        <li><a href="elements.html#mev.MultiEisensteins.Element.weight">weight() (MultiEisensteins.Element method)</a>
+
+        <ul>
+          <li><a href="iterated.html#mev.MultipleEisensteinValues_iterated.Element.weight">(MultipleEisensteinValues_iterated.Element method)</a>
+</li>
+        </ul></li>
+        <li><a href="hilbert.html#mev.weight_series">weight_series() (in module mev)</a>
+
+        <ul>
+          <li><a href="spaces.html#mev.Space.weight_series">(Space method)</a>
+</li>
+        </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="comparison.html#mev.Comparison.with_expansions">with_expansions() (Comparison class method)</a>
+</li>
+        <li><a href="algebra.html#mev.algebra.word">word() (in module mev.algebra)</a>
+</li>
+        <li><a href="spaces.html#mev.Space.word_basis">word_basis() (Space method)</a>
+</li>
+        <li><a href="algebra.html#mev.words">words() (in module mev)</a>
+</li>
+        <li><a href="batch.html#mev.MEVResult.working_dps">working_dps (MEVResult attribute)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="X" class="genindex-section">
+  <h2>X</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="periods.html#mev.xi">xi() (in module mev)</a>
+
+        <ul>
+          <li><a href="algebra.html#mev.MultiEisensteins.xi">(MultiEisensteins method)</a>
+</li>
+        </ul></li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="Z" class="genindex-section">
+  <h2>Z</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="spaces.html#mev.Z">Z() (in module mev)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer no-toc">
+      
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=276c2053"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/tabs.js?v=3ee01567"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=b06148aa"></script>
+    </body>
+</html>

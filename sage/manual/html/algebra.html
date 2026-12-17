@@ -1,0 +1,826 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Arithmetic and element methods" href="elements.html"><link rel="prev" title="Getting started and conventions" href="conventions.html">
+
+    <link rel="shortcut icon" href="_static/lambda.svg"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>Constructing multiple Eisenstein values - MultiEisenstein 0.1.0 Reference Manual</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/manual.css?v=f1f67afa" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f0fff;
+  --color-brand-content: #0f0fff;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  --color-brand-primary: #94bfff;
+  --color-brand-content: #94bfff;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  --color-brand-primary: #94bfff;
+  --color-brand-content: #94bfff;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">MultiEisenstein 0.1.0 Reference Manual</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand centered" href="index.html">
+  <span class="mev-name">
+    <img src="_static/lambda.svg" width="31" height="34" alt="">
+    MultiEisenstein
+  </span>
+  <span class="sidebar-brand-text">Version 0.1.0 Reference Manual</span>
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul>
+    <li class="toctree-l1"><a class="reference internal" href="index.html">Home – Reference Manual</a></li>
+  </ul>
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="conventions.html">Getting started and conventions</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Constructing multiple Eisenstein values</a></li>
+<li class="toctree-l1"><a class="reference internal" href="elements.html">Arithmetic and element methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iterated.html">Iterated Eisenstein moments</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="periods.html">Multizetas, odd words and modular L-values</a></li>
+<li class="toctree-l1"><a class="reference internal" href="native.html">Working with Sage multizetas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="operations.html">Odd derivatives and single-valued lifts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reduction.html">Exact reduction and comparison limits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dual.html">Dual Brunault–Zudilin relations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="moments.html">Bernoulli moments and boundary terms</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="spaces.html">Filtered spaces and quotients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear.html">Coordinates, relations and reduction traces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dimensions.html">Dimensions and Hilbert series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hilbert.html">Computing Hilbert polynomials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="corners.html">The explicit subspace at weights 22 and 24</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated.html">Algebras generated by filtered spaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bases.html">Word bases, symbols and triple constraints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comparison.html">Supplying a comparison matrix</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="numeric.html">Numerical evaluation in Sage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="batch.html">Adaptive integration and batch evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recognition.html">Finding numerical relations</a></li>
+</ul>
+
+  <ul class="mev-indices">
+    <li class="toctree-l1"><a class="reference internal" href="genindex.html">Index</a></li>
+    <li class="toctree-l1"><a class="reference internal" href="py-modindex.html">Module index</a></li>
+  </ul>
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="_sources/algebra.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="module-mev.algebra">
+<span id="constructing-multiple-eisenstein-values"></span><h1>Constructing multiple Eisenstein values<a class="headerlink" href="#module-mev.algebra" title="Link to this heading">¶</a></h1>
+<p>A value belongs to the Sage parent <a class="reference internal" href="#mev.MultiEisensteins" title="mev.MultiEisensteins"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiEisensteins</span></code></a>.
+The parent stores rational linear combinations of products of periods.
+Multiplying two Eisenstein words expands their shuffle immediately.
+Explicit zeta and modular factors remain as factors until reduction.</p>
+<section id="constructors">
+<h2>Constructors<a class="headerlink" href="#constructors" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="mev.MultiEisenstein">
+<span class="sig-name descname"><span class="pre">MultiEisenstein</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">indices</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisenstein"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisenstein" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="mev.MEV">
+<span class="sig-name descname"><span class="pre">MEV</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">indices</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mev.MEV" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="mev.Lambda">
+<span class="sig-name descname"><span class="pre">Lambda</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">indices</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mev.Lambda" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="mev.MultipleEisensteinValue">
+<span class="sig-name descname"><span class="pre">MultipleEisensteinValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">indices</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mev.MultipleEisensteinValue" title="Link to this definition">¶</a></dt>
+<dd><p>Construct <span class="math notranslate nohighlight">\(\Lambda(k_1,\ldots,k_r;s_1,\ldots,s_r)\)</span> in the
+<a class="reference internal" href="conventions.html"><span class="doc">real convention</span></a>. All four names refer to one function.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">indices</span></code> – pairs <code class="docutils literal notranslate"><span class="pre">(k,</span> <span class="pre">s)</span></code>, a sequence of pairs, or a flat
+sequence <code class="docutils literal notranslate"><span class="pre">k1,</span> <span class="pre">...,</span> <span class="pre">kr,</span> <span class="pre">s1,</span> <span class="pre">...,</span> <span class="pre">sr</span></code>. The entries must be integers.
+The weights are even and at least four. Each exponent satisfies
+<span class="math notranslate nohighlight">\(1\leq s_i&lt;k_i\)</span>. Empty input gives the unit.</p></li>
+</ul>
+<p>OUTPUT:</p>
+<p>A <a class="reference internal" href="elements.html#mev.MultiEisensteins.Element" title="mev.MultiEisensteins.Element"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiEisensteins.Element</span></code></a>. An odd number of flat entries
+or an inadmissible letter raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p>
+<p>EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-sagecon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage: </span><span class="kn">from</span><span class="w"> </span><span class="nn">mev</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiEisenstein</span><span class="p">,</span> <span class="n">MEV</span><span class="p">,</span> <span class="n">Lambda</span>
+<span class="gp">sage: </span><span class="n">x</span> <span class="o">=</span> <span class="n">MultiEisenstein</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="gp">sage: </span><span class="n">x</span>
+<span class="go">Lambda(4,6;1,2)</span>
+<span class="gp">sage: </span><span class="n">x</span> <span class="o">==</span> <span class="n">MEV</span><span class="p">([(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">)])</span> <span class="o">==</span> <span class="n">Lambda</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">sage: </span><span class="n">MEV</span><span class="p">(),</span> <span class="n">MEV</span><span class="p">([]),</span> <span class="n">MEV</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="go">(1, 1, Lambda(4;2))</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">mev</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiEisenstein</span><span class="p">,</span> <span class="n">MEV</span><span class="p">,</span> <span class="n">Lambda</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">MultiEisenstein</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span>
+<span class="go">Lambda(4,6;1,2)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">==</span> <span class="n">MEV</span><span class="p">([(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">)])</span> <span class="o">==</span> <span class="n">Lambda</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">MEV</span><span class="p">(),</span> <span class="n">MEV</span><span class="p">([]),</span> <span class="n">MEV</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="go">(1, 1, Lambda(4;2))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mev.MultiEisenstein.from_lists">
+<span class="sig-prename descclassname"><span class="pre">MultiEisenstein.</span></span><span class="sig-name descname"><span class="pre">from_lists</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">weights</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exponents</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mev.MultiEisenstein.from_lists" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="mev.MEV.from_lists">
+<span class="sig-prename descclassname"><span class="pre">MEV.</span></span><span class="sig-name descname"><span class="pre">from_lists</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">weights</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exponents</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mev.MEV.from_lists" title="Link to this definition">¶</a></dt>
+<dd><p>Pair the entries of two equally long sequences. Unequal lengths
+raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>. Use this form for two separate lists. In
+<code class="docutils literal notranslate"><span class="pre">MEV((4,</span> <span class="pre">6),</span> <span class="pre">(1,</span> <span class="pre">2))</span></code> both arguments would be read as letters.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--1-input--1" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-sagecon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage: </span><span class="kn">from</span><span class="w"> </span><span class="nn">mev</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiEisenstein</span>
+<span class="gp">sage: </span><span class="n">MultiEisenstein</span><span class="o">.</span><span class="n">from_lists</span><span class="p">([</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>
+<span class="go">Lambda(4,6,8;1,2,5)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--1-input--2" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">mev</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiEisenstein</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">MultiEisenstein</span><span class="o">.</span><span class="n">from_lists</span><span class="p">([</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>
+<span class="go">Lambda(4,6,8;1,2,5)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mev.words">
+<span class="sig-name descname"><span class="pre">words</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filtered</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#words"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.words" title="Link to this definition">¶</a></dt>
+<dd><p>Yield the critical words of exact modular weight <code class="docutils literal notranslate"><span class="pre">w</span></code> and length
+<code class="docutils literal notranslate"><span class="pre">r</span></code> as tuples of pairs. With <code class="docutils literal notranslate"><span class="pre">filtered=True</span></code> include all smaller
+weights and lengths, starting with the empty word. The output records
+indices before imposing any relations.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--2-input--1" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-sagecon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage: </span><span class="kn">from</span><span class="w"> </span><span class="nn">mev</span><span class="w"> </span><span class="kn">import</span> <span class="n">words</span><span class="p">,</span> <span class="n">MEV</span>
+<span class="gp">sage: </span><span class="nb">list</span><span class="p">(</span><span class="n">words</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="go">[((4, 1),), ((4, 2),), ((4, 3),)]</span>
+<span class="gp">sage: </span><span class="nb">list</span><span class="p">(</span><span class="n">words</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">filtered</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="go">[(), ((4, 1),), ((4, 2),), ((4, 3),)]</span>
+<span class="gp">sage: </span><span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">words</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="go">30</span>
+<span class="gp">sage: </span><span class="p">[</span><span class="n">MEV</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">words</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">if</span> <span class="n">u</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">)]</span>
+<span class="go">[Lambda(4,4;1,1), Lambda(4,4;1,2), Lambda(4,4;1,3)]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--2-input--2" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">mev</span><span class="w"> </span><span class="kn">import</span> <span class="n">words</span><span class="p">,</span> <span class="n">MEV</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">words</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="go">[((4, 1),), ((4, 2),), ((4, 3),)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">words</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">filtered</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="go">[(), ((4, 1),), ((4, 2),), ((4, 3),)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">words</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="go">30</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">MEV</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">words</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">if</span> <span class="n">u</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">)]</span>
+<span class="go">[Lambda(4,4;1,1), Lambda(4,4;1,2), Lambda(4,4;1,3)]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mev.algebra.word">
+<span class="sig-name descname"><span class="pre">word</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#word"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.algebra.word" title="Link to this definition">¶</a></dt>
+<dd><p>Validate the input and return a tuple of pairs of Python integers.
+This module function accepts the same indices as <a class="reference internal" href="#mev.MEV" title="mev.MEV"><code class="xref py py-func docutils literal notranslate"><span class="pre">MEV()</span></code></a>.
+It is useful when passing single words to routines that operate
+directly on their indices, such as <a class="reference internal" href="reduction.html#mev.correct_word" title="mev.correct_word"><code class="xref py py-func docutils literal notranslate"><span class="pre">correct_word()</span></code></a>.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--3-input--1" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-sagecon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage: </span><span class="kn">from</span><span class="w"> </span><span class="nn">mev.algebra</span><span class="w"> </span><span class="kn">import</span> <span class="n">word</span>
+<span class="gp">sage: </span><span class="n">word</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">((4, 1), (6, 2))</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--3-input--2" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">mev.algebra</span><span class="w"> </span><span class="kn">import</span> <span class="n">word</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">((4, 1), (6, 2))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</section>
+<section id="the-parent">
+<h2>The parent<a class="headerlink" href="#the-parent" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="mev.MEVs">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MEVs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_ring</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">QQ</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mev.MEVs" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="mev.MultipleEisensteinValues">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MultipleEisensteinValues</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_ring</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">QQ</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mev.MultipleEisensteinValues" title="Link to this definition">¶</a></dt>
+<dd><p>Aliases of <a class="reference internal" href="#mev.MultiEisensteins" title="mev.MultiEisensteins"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiEisensteins</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mev.MultiEisensteins">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MultiEisensteins</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_ring</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">QQ</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins" title="Link to this definition">¶</a></dt>
+<dd><p>The level-one shuffle algebra over the rational field. The only
+supported base ring is <code class="docutils literal notranslate"><span class="pre">QQ</span></code>. Calling the parent on pairs constructs
+a word. A scalar is a multiple of the unit. Sage multizetas and
+iterated Eisenstein elements have their own conversions.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--4-input--1" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-sagecon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage: </span><span class="kn">from</span><span class="w"> </span><span class="nn">mev</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiEisensteins</span><span class="p">,</span> <span class="n">MEVs</span><span class="p">,</span> <span class="n">MEV</span>
+<span class="gp">sage: </span><span class="n">E</span> <span class="o">=</span> <span class="n">MultiEisensteins</span><span class="p">(</span><span class="n">QQ</span><span class="p">)</span>
+<span class="gp">sage: </span><span class="n">E</span>
+<span class="go">Multiple Eisenstein values of level 1 over Rational Field</span>
+<span class="gp">sage: </span><span class="n">E</span> <span class="ow">is</span> <span class="n">MEVs</span><span class="p">()</span> <span class="ow">is</span> <span class="n">MEV</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span>
+<span class="go">True</span>
+<span class="gp">sage: </span><span class="n">E</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span> <span class="o">*</span> <span class="n">E</span><span class="p">((</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="go">Lambda(4,6;1,2) + Lambda(6,4;2,1)</span>
+<span class="gp">sage: </span><span class="n">E</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">E</span><span class="o">.</span><span class="n">one</span><span class="p">()</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--4-input--2" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">mev</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiEisensteins</span><span class="p">,</span> <span class="n">MEVs</span><span class="p">,</span> <span class="n">MEV</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">E</span> <span class="o">=</span> <span class="n">MultiEisensteins</span><span class="p">(</span><span class="n">QQ</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">E</span>
+<span class="go">Multiple Eisenstein values of level 1 over Rational Field</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">E</span> <span class="ow">is</span> <span class="n">MEVs</span><span class="p">()</span> <span class="ow">is</span> <span class="n">MEV</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">E</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span> <span class="o">*</span> <span class="n">E</span><span class="p">((</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="go">Lambda(4,6;1,2) + Lambda(6,4;2,1)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">E</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">E</span><span class="o">.</span><span class="n">one</span><span class="p">()</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="mev.MultiEisensteins.eisenstein">
+<span class="sig-name descname"><span class="pre">eisenstein</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.eisenstein"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.eisenstein" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="mev.MultiEisensteins.xi">
+<span class="sig-name descname"><span class="pre">xi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.xi"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.xi" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="mev.MultiEisensteins.fword">
+<span class="sig-name descname"><span class="pre">fword</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.fword"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.fword" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="mev.MultiEisensteins.L">
+<span class="sig-name descname"><span class="pre">L</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">j</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.L"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.L" title="Link to this definition">¶</a></dt>
+<dd><p>Construct an Eisenstein word, a normalized multizeta, an ordered
+odd word, or a modular period in this parent. See <a class="reference internal" href="periods.html"><span class="doc">Multizetas, odd words and modular L-values</span></a>
+for the normalizations and index ranges.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mev.MultiEisensteins.from_multizeta">
+<span class="sig-name descname"><span class="pre">from_multizeta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.from_multizeta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.from_multizeta" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="mev.MultiEisensteins.from_f_alphabet">
+<span class="sig-name descname"><span class="pre">from_f_alphabet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.from_f_alphabet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.from_f_alphabet" title="Link to this definition">¶</a></dt>
+<dd><p>Convert a native Sage element using <a class="reference internal" href="periods.html#mev.from_multizeta" title="mev.from_multizeta"><code class="xref py py-func docutils literal notranslate"><span class="pre">from_multizeta()</span></code></a> or
+<a class="reference internal" href="periods.html#mev.from_f_alphabet" title="mev.from_f_alphabet"><code class="xref py py-func docutils literal notranslate"><span class="pre">from_f_alphabet()</span></code></a>, respectively.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mev.MultiEisensteins.iterated">
+<span class="sig-name descname"><span class="pre">iterated</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.iterated"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.iterated" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="mev.MultiEisensteins.iterated_on_basis">
+<span class="sig-name descname"><span class="pre">iterated_on_basis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">u</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.iterated_on_basis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.iterated_on_basis" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="mev.MultiEisensteins.half_product">
+<span class="sig-name descname"><span class="pre">half_product</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.half_product"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.half_product" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="mev.MultiEisensteins.phi">
+<span class="sig-name descname"><span class="pre">phi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.phi"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.phi" title="Link to this definition">¶</a></dt>
+<dd><p>Convert a pure word sum to moments, take the left half shuffle,
+or compute normalized <span class="math notranslate nohighlight">\(f\)</span>-coordinates. These are parent
+versions of the corresponding <a class="reference internal" href="elements.html"><span class="doc">element methods</span></a>.
+<code class="docutils literal notranslate"><span class="pre">iterated_on_basis</span></code> accepts a tuple of Mellin pairs or a pure
+Eisenstein basis index.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mev.MultiEisensteins.D">
+<span class="sig-name descname"><span class="pre">D</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.D"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.D" title="Link to this definition">¶</a></dt>
+<dd><p>Return the operator <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">-&gt;</span> <span class="pre">odd_derivative(x,</span> <span class="pre">k)</span></code> on explicit
+periods. See <a class="reference internal" href="operations.html#mev.odd_derivative" title="mev.odd_derivative"><code class="xref py py-func docutils literal notranslate"><span class="pre">odd_derivative()</span></code></a> for the permitted odd letters.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mev.MultiEisensteins.one_basis">
+<span class="sig-name descname"><span class="pre">one_basis</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.one_basis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.one_basis" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="mev.MultiEisensteins.degree_on_basis">
+<span class="sig-name descname"><span class="pre">degree_on_basis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.degree_on_basis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.degree_on_basis" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="mev.MultiEisensteins.product_on_basis">
+<span class="sig-name descname"><span class="pre">product_on_basis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.product_on_basis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.product_on_basis" title="Link to this definition">¶</a></dt>
+<dd><p>Return the index of the unit, the assigned weight of a basis
+index, or the product of two basis monomials. Here <code class="docutils literal notranslate"><span class="pre">m</span></code> and <code class="docutils literal notranslate"><span class="pre">n</span></code>
+are internal indices obtained from <code class="docutils literal notranslate"><span class="pre">support()</span></code>. Each is a sorted
+tuple of tagged factors. The tags <code class="docutils literal notranslate"><span class="pre">E</span></code>, <code class="docutils literal notranslate"><span class="pre">Z</span></code>, <code class="docutils literal notranslate"><span class="pre">F</span></code> and <code class="docutils literal notranslate"><span class="pre">L</span></code>
+identify Eisenstein words, zeta values, odd words and cusp periods.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--5-input--1" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-sagecon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage: </span><span class="kn">from</span><span class="w"> </span><span class="nn">mev</span><span class="w"> </span><span class="kn">import</span> <span class="n">MEVs</span>
+<span class="gp">sage: </span><span class="n">E</span> <span class="o">=</span> <span class="n">MEVs</span><span class="p">()</span>
+<span class="gp">sage: </span><span class="n">m</span> <span class="o">=</span> <span class="n">E</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">support</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<span class="gp">sage: </span><span class="n">m</span><span class="p">,</span> <span class="n">E</span><span class="o">.</span><span class="n">one_basis</span><span class="p">(),</span> <span class="n">E</span><span class="o">.</span><span class="n">degree_on_basis</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<span class="go">((('E', ((4, 1),)),), (), 4)</span>
+<span class="gp">sage: </span><span class="n">E</span><span class="o">.</span><span class="n">product_on_basis</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+<span class="go">2*Lambda(4,4;1,1)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--5-input--2" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">mev</span><span class="w"> </span><span class="kn">import</span> <span class="n">MEVs</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">E</span> <span class="o">=</span> <span class="n">MEVs</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">E</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">support</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span><span class="p">,</span> <span class="n">E</span><span class="o">.</span><span class="n">one_basis</span><span class="p">(),</span> <span class="n">E</span><span class="o">.</span><span class="n">degree_on_basis</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<span class="go">((('E', ((4, 1),)),), (), 4)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">E</span><span class="o">.</span><span class="n">product_on_basis</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+<span class="go">2*Lambda(4,4;1,1)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mev.MultiEisensteins.some_elements">
+<span class="sig-name descname"><span class="pre">some_elements</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.some_elements"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.some_elements" title="Link to this definition">¶</a></dt>
+<dd><p>Return a tuple of sample elements, including zero, the unit,
+Eisenstein expressions and explicit periods.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mev.MultiEisensteins.space">
+<span class="sig-name descname"><span class="pre">space</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.space"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.space" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="mev.MultiEisensteins.dimension">
+<span class="sig-name descname"><span class="pre">dimension</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">space</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'calM'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.dimension"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.dimension" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="mev.MultiEisensteins.hilbert_polynomial">
+<span class="sig-name descname"><span class="pre">hilbert_polynomial</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">space</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'calM'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.hilbert_polynomial"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.hilbert_polynomial" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="mev.MultiEisensteins.hilbert_poly">
+<span class="sig-name descname"><span class="pre">hilbert_poly</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">space</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'calM'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mev.MultiEisensteins.hilbert_poly" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="mev.MultiEisensteins.hilbert_polynomials">
+<span class="sig-name descname"><span class="pre">hilbert_polynomials</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">space</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'calM'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.hilbert_polynomials"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.hilbert_polynomials" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="mev.MultiEisensteins.hilbert_series">
+<span class="sig-name descname"><span class="pre">hilbert_series</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">space</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'calM'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.hilbert_series"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.hilbert_series" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="mev.MultiEisensteins.coradical_polynomial">
+<span class="sig-name descname"><span class="pre">coradical_polynomial</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">space</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'calM'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.coradical_polynomial"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.coradical_polynomial" title="Link to this definition">¶</a></dt>
+<dd><p>Construct a <a class="reference internal" href="spaces.html#mev.Space" title="mev.Space"><code class="xref py py-class docutils literal notranslate"><span class="pre">Space</span></code></a>, compute its dimension, or compute
+<a class="reference internal" href="dimensions.html#mev.hilbert_polynomial" title="mev.hilbert_polynomial"><code class="xref py py-func docutils literal notranslate"><span class="pre">hilbert_polynomial()</span></code></a> at weight <code class="docutils literal notranslate"><span class="pre">w</span></code>. The default space for
+the dimension and polynomial methods is <a class="reference internal" href="spaces.html#mev.calM" title="mev.calM"><code class="xref py py-func docutils literal notranslate"><span class="pre">calM()</span></code></a>.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--6-input--1" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-sagecon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage: </span><span class="kn">from</span><span class="w"> </span><span class="nn">mev</span><span class="w"> </span><span class="kn">import</span> <span class="n">MEVs</span>
+<span class="gp">sage: </span><span class="n">E</span> <span class="o">=</span> <span class="n">MEVs</span><span class="p">()</span>
+<span class="gp">sage: </span><span class="n">E</span><span class="o">.</span><span class="n">space</span><span class="p">(</span><span class="s2">"Q"</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">Q(10, 2) over QQ at level 1</span>
+<span class="gp">sage: </span><span class="n">E</span><span class="o">.</span><span class="n">dimension</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">E</span><span class="o">.</span><span class="n">dimension</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"Q"</span><span class="p">)</span>
+<span class="go">(8, 2)</span>
+<span class="gp">sage: </span><span class="n">E</span><span class="o">.</span><span class="n">hilbert_polynomial</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="go">2*y^2*t^2 + y*t</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--6-input--2" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">mev</span><span class="w"> </span><span class="kn">import</span> <span class="n">MEVs</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">E</span> <span class="o">=</span> <span class="n">MEVs</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">E</span><span class="o">.</span><span class="n">space</span><span class="p">(</span><span class="s2">"Q"</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">Q(10, 2) over QQ at level 1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">E</span><span class="o">.</span><span class="n">dimension</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">E</span><span class="o">.</span><span class="n">dimension</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"Q"</span><span class="p">)</span>
+<span class="go">(8, 2)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">E</span><span class="o">.</span><span class="n">hilbert_polynomial</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="go">2*y^2*t^2 + y*t</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mev.MultiEisensteins.basis_data">
+<span class="sig-name descname"><span class="pre">basis_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">basering</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">space</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'calM'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.basis_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.basis_data" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="mev.MultiEisensteins.basis_filtration">
+<span class="sig-name descname"><span class="pre">basis_filtration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reverse</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">space</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'calM'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.basis_filtration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.basis_filtration" title="Link to this definition">¶</a></dt>
+<dd><p>Return an iterator over basis representatives, or a list ordered by
+increasing coradical degree. The first call requires <code class="docutils literal notranslate"><span class="pre">basering=QQ</span></code>.
+Both default to <span class="math notranslate nohighlight">\(r=\lfloor w/4\rfloor\)</span>. Set <code class="docutils literal notranslate"><span class="pre">reverse=True</span></code>
+to reverse the filtration list.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--7-input--1" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-sagecon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage: </span><span class="kn">from</span><span class="w"> </span><span class="nn">mev</span><span class="w"> </span><span class="kn">import</span> <span class="n">MEVs</span>
+<span class="gp">sage: </span><span class="n">E</span> <span class="o">=</span> <span class="n">MEVs</span><span class="p">()</span>
+<span class="gp">sage: </span><span class="nb">list</span><span class="p">(</span><span class="n">E</span><span class="o">.</span><span class="n">basis_data</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"Q"</span><span class="p">))</span>
+<span class="go">[Lambda(4,6;1,1), Lambda(6,4;1,1)]</span>
+<span class="gp">sage: </span><span class="n">E</span><span class="o">.</span><span class="n">basis_filtration</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+<span class="go">[1, -Lambda(4;1), 1/12*Lambda(6;1), -1/360*Lambda(8;1), Lambda(4,4;1,1)]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--7-input--2" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">mev</span><span class="w"> </span><span class="kn">import</span> <span class="n">MEVs</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">E</span> <span class="o">=</span> <span class="n">MEVs</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">E</span><span class="o">.</span><span class="n">basis_data</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"Q"</span><span class="p">))</span>
+<span class="go">[Lambda(4,6;1,1), Lambda(6,4;1,1)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">E</span><span class="o">.</span><span class="n">basis_filtration</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+<span class="go">[1, -Lambda(4;1), 1/12*Lambda(6;1), -1/360*Lambda(8;1), Lambda(4,4;1,1)]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mev.MultiEisensteins.basis_brown">
+<span class="sig-name descname"><span class="pre">basis_brown</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">space</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Z'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.basis_brown"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.basis_brown" title="Link to this definition">¶</a></dt>
+<dd><p>Express the chosen basis of <a class="reference internal" href="spaces.html#mev.Z" title="mev.Z"><code class="xref py py-func docutils literal notranslate"><span class="pre">Z()</span></code></a> or <a class="reference internal" href="spaces.html#mev.S" title="mev.S"><code class="xref py py-func docutils literal notranslate"><span class="pre">S()</span></code></a> using normalized
+Hoffman words and products of modular values. Each numerator
+must be in the range of Sage’s basis tables.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--8-input--1" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-sagecon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage: </span><span class="kn">from</span><span class="w"> </span><span class="nn">mev</span><span class="w"> </span><span class="kn">import</span> <span class="n">MEVs</span><span class="p">,</span> <span class="n">Z</span>
+<span class="gp">sage: </span><span class="n">b</span> <span class="o">=</span> <span class="n">MEVs</span><span class="p">()</span><span class="o">.</span><span class="n">basis_brown</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">sage: </span><span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">),</span> <span class="n">Z</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">matrix</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">rank</span><span class="p">()</span>
+<span class="go">(8, 8)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--8-input--2" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">mev</span><span class="w"> </span><span class="kn">import</span> <span class="n">MEVs</span><span class="p">,</span> <span class="n">Z</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="n">MEVs</span><span class="p">()</span><span class="o">.</span><span class="n">basis_brown</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">),</span> <span class="n">Z</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">matrix</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">rank</span><span class="p">()</span>
+<span class="go">(8, 8)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mev.MultiEisensteins.algebra_generators">
+<span class="sig-name descname"><span class="pre">algebra_generators</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mev/algebra.html#MultiEisensteins.algebra_generators"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mev.MultiEisensteins.algebra_generators" title="Link to this definition">¶</a></dt>
+<dd><p>List lifts from <a class="reference internal" href="spaces.html#mev.Qind" title="mev.Qind"><code class="xref py py-func docutils literal notranslate"><span class="pre">Qind()</span></code></a> of exact weight <code class="docutils literal notranslate"><span class="pre">w</span></code>, in positive
+lengths up to <code class="docutils literal notranslate"><span class="pre">r</span></code> (default <span class="math notranslate nohighlight">\(\lfloor w/4\rfloor\)</span>).
+The module function <a class="reference internal" href="dimensions.html#mev.algebra_generators" title="mev.algebra_generators"><code class="xref py py-func docutils literal notranslate"><span class="pre">algebra_generators()</span></code></a> gives cumulative
+counts by coradical degree.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--9-input--1" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-sagecon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage: </span><span class="kn">from</span><span class="w"> </span><span class="nn">mev</span><span class="w"> </span><span class="kn">import</span> <span class="n">MEVs</span>
+<span class="gp">sage: </span><span class="n">MEVs</span><span class="p">()</span><span class="o">.</span><span class="n">algebra_generators</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="go">[Lambda(10;1), Lambda(4,6;1,1)]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--9-input--2" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">mev</span><span class="w"> </span><span class="kn">import</span> <span class="n">MEVs</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">MEVs</span><span class="p">()</span><span class="o">.</span><span class="n">algebra_generators</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="go">[Lambda(10;1), Lambda(4,6;1,1)]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="elements.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Arithmetic and element methods</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="conventions.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Getting started and conventions</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Constructing multiple Eisenstein values</a><ul>
+<li><a class="reference internal" href="#constructors">Constructors</a><ul>
+<li><a class="reference internal" href="#mev.MultiEisenstein"><code class="docutils literal notranslate"><span class="pre">MultiEisenstein()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MEV"><code class="docutils literal notranslate"><span class="pre">MEV()</span></code></a></li>
+<li><a class="reference internal" href="#mev.Lambda"><code class="docutils literal notranslate"><span class="pre">Lambda()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultipleEisensteinValue"><code class="docutils literal notranslate"><span class="pre">MultipleEisensteinValue()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisenstein.from_lists"><code class="docutils literal notranslate"><span class="pre">from_lists()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MEV.from_lists"><code class="docutils literal notranslate"><span class="pre">from_lists()</span></code></a></li>
+<li><a class="reference internal" href="#mev.words"><code class="docutils literal notranslate"><span class="pre">words()</span></code></a></li>
+<li><a class="reference internal" href="#mev.algebra.word"><code class="docutils literal notranslate"><span class="pre">word()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#the-parent">The parent</a><ul>
+<li><a class="reference internal" href="#mev.MEVs"><code class="docutils literal notranslate"><span class="pre">MEVs</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultipleEisensteinValues"><code class="docutils literal notranslate"><span class="pre">MultipleEisensteinValues</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins"><code class="docutils literal notranslate"><span class="pre">MultiEisensteins</span></code></a><ul>
+<li><a class="reference internal" href="#mev.MultiEisensteins.eisenstein"><code class="docutils literal notranslate"><span class="pre">eisenstein()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.xi"><code class="docutils literal notranslate"><span class="pre">xi()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.fword"><code class="docutils literal notranslate"><span class="pre">fword()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.L"><code class="docutils literal notranslate"><span class="pre">L()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.from_multizeta"><code class="docutils literal notranslate"><span class="pre">from_multizeta()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.from_f_alphabet"><code class="docutils literal notranslate"><span class="pre">from_f_alphabet()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.iterated"><code class="docutils literal notranslate"><span class="pre">iterated()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.iterated_on_basis"><code class="docutils literal notranslate"><span class="pre">iterated_on_basis()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.half_product"><code class="docutils literal notranslate"><span class="pre">half_product()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.phi"><code class="docutils literal notranslate"><span class="pre">phi()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.D"><code class="docutils literal notranslate"><span class="pre">D()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.one_basis"><code class="docutils literal notranslate"><span class="pre">one_basis()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.degree_on_basis"><code class="docutils literal notranslate"><span class="pre">degree_on_basis()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.product_on_basis"><code class="docutils literal notranslate"><span class="pre">product_on_basis()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.some_elements"><code class="docutils literal notranslate"><span class="pre">some_elements()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.space"><code class="docutils literal notranslate"><span class="pre">space()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.dimension"><code class="docutils literal notranslate"><span class="pre">dimension()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.hilbert_polynomial"><code class="docutils literal notranslate"><span class="pre">hilbert_polynomial()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.hilbert_poly"><code class="docutils literal notranslate"><span class="pre">hilbert_poly()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.hilbert_polynomials"><code class="docutils literal notranslate"><span class="pre">hilbert_polynomials()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.hilbert_series"><code class="docutils literal notranslate"><span class="pre">hilbert_series()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.coradical_polynomial"><code class="docutils literal notranslate"><span class="pre">coradical_polynomial()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.basis_data"><code class="docutils literal notranslate"><span class="pre">basis_data()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.basis_filtration"><code class="docutils literal notranslate"><span class="pre">basis_filtration()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.basis_brown"><code class="docutils literal notranslate"><span class="pre">basis_brown()</span></code></a></li>
+<li><a class="reference internal" href="#mev.MultiEisensteins.algebra_generators"><code class="docutils literal notranslate"><span class="pre">algebra_generators()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=276c2053"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/tabs.js?v=3ee01567"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=b06148aa"></script>
+    <script>window.MathJax = {"options": {"enableMenu": false}, "svg": {"fontCache": "local"}}</script>
+    <script defer="defer" src="_static/mathjax/tex-svg.js"></script>
+    </body>
+</html>
