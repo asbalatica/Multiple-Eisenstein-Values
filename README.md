@@ -28,8 +28,8 @@ define the multiple Eisenstein value of weight $w=\sum_j k_j$ and length $r$ by
 
 $$
 \Lambda(I)=\Lambda(k_1,\ldots,k_r;s_1,\ldots,s_r)
-=\int_{0<t_1<\cdots<t_r<\infty}^{*}
-\prod_{j=1}^r\mathbb G_{k_j}(it_j)t_j^{s_j-1}\,dt_j.
+=\int_{0\lt t_1\lt\cdots\lt t_r\lt\infty}^{*}
+\prod_{j=1}^r\mathbb G_{k_j}(it_j)t_j^{s_j-1}\thinspace dt_j.
 $$
 
 The star denotes tangential regularisation at both cusps.
@@ -39,7 +39,7 @@ For $F=\mathbb Q$ or $\overline{\mathbb Q}$, let $M_{w,r}$ be the $F$-span
 of values of exact weight $w$ and length $r$. Write
 
 $$
-\mathcal M_{w,r}=\sum_{a\le w,\,b\le r}M_{a,b},
+\mathcal M_{w,r}=\sum_{a\le w,\thinspace b\le r}M_{a,b},
 \qquad Q_{w,r}=\frac{\mathcal M_{w,r}}{\mathcal M_{w-1,r}+\mathcal M_{w,r-1}}.
 $$
 
@@ -119,8 +119,8 @@ of two nonempty words of total bidegree $(w,r)$.
 For candidates $I_1,\ldots,I_N$ set
 
 $$
-d_0=\operatorname{rank}D,\qquad
-d_j=\operatorname{rank}[D,a_{I_1},\ldots,a_{I_j}].
+d_0=\mathrm{rank}\thinspace D,\qquad
+d_j=\mathrm{rank}[D,a_{I_1},\ldots,a_{I_j}].
 $$
 
 Keep $\Lambda(I_j)$ when $d_j=d_{j-1}+1$. Every omitted column lies in the
@@ -139,8 +139,8 @@ separates the ordered tuples
 
 $$
 \mathcal U_{r,t}=
-\{\Lambda(4+2a_1,\ldots,4+2a_r;1^r)\mid
-a_i\in\mathbb Z_{\ge0},\ \sum_i a_i=t\}.
+\lbrace\Lambda(4+2a_1,\ldots,4+2a_r;1^r)\mid
+a_i\in\mathbb Z_{\ge0},\ \sum_i a_i=t\rbrace.
 $$
 
 There are $\binom{r+t-1}{t}$ tuples. At $4r$ shuffle gives
@@ -191,7 +191,7 @@ In general, continue the rank test until the list has $\dim Q_{w,r}$ values.
 This adds $\dim C_{r-2}Q_{w,r}$ values. At $4r$ and $4r+2$ the degree
 $r-2$ piece vanishes for $r\ge2$.
 
-For $Q^{\mathrm{ind}}_{w,r}$ modulo $C_{r-2}$ keep the Lyndon all-one
+For $Q_{w,r}^{\mathrm{ind}}$ modulo $C_{r-2}$ keep the Lyndon all-one
 words. At $4r+6$ add $\Lambda(6,8;1,c)$ for $c=2,3$ if $r=2$, and
 for $r\ge3$ add
 
@@ -235,7 +235,7 @@ $\xi(\varnothing)=1$. Let $f$ run through a basis of level-one cusp
 forms of weight $d$ with rational Fourier coefficients. For $j\ge0$ put
 
 $$
-\xi_f(j)=\frac{(d+j-1)!\,L(f,d+j)}{(2\pi)^{d+2j+1}}.
+\xi_f(j)=\frac{(d+j-1)!\thinspace L(f,d+j)}{(2\pi)^{d+2j+1}}.
 $$
 
 The normalised even values $\xi(2m)$ are rational for $m\ge1$. Thus
@@ -299,7 +299,7 @@ $\xi(3,5)$ to the following basis of $L_{10,2}$ gives a basis of $Z_{10,2}$.
 $$
 \begin{aligned}
 L_{10,2}&=\langle 1,\xi(3),\xi(5),\xi(7),\xi(9),\xi(3)^2,\xi(3)\xi(5)\rangle_F,\\
-Z_{10,2}&=L_{10,2}\oplus F\,\xi(3,5).
+Z_{10,2}&=L_{10,2}\oplus F\thinspace\xi(3,5).
 \end{aligned}
 $$
 
@@ -315,7 +315,7 @@ $$
 Each lies in $Z_{10,2}\setminus L_{10,2}$. Their sum is
 $\Lambda(4;1)\Lambda(6;1)=-12\xi(3)\xi(5)$ in $L_{10,2}$.
 
-The first modular value is $\xi_\Delta(0)=11!\,L(\Delta,12)/(2\pi)^{13}$,
+The first modular value is $\xi_\Delta(0)=11!\thinspace L(\Delta,12)/(2\pi)^{13}$,
 where $\Delta$ is Ramanujan's cusp form. The
 [odd Rogers–Zudilin exchange](mev-level-one.pdf#page=10) gives two
 elements of $L_{14,2}$.
@@ -336,10 +336,10 @@ $$
 
 This period accounts for the
 [one extra dimension](mev-level-one.pdf#page=119) in
-$\mathcal M_{14,2}=Z_{14,2}\oplus F\,c(\Delta;12)$.
+$\mathcal M_{14,2}=Z_{14,2}\oplus F\thinspace c(\Delta;12)$.
 
 With this choice of $c(\Delta;12)$ and the
-[representatives $\zeta_{a,b}$ in (3.4)–(3.6)](https://arxiv.org/pdf/1904.00179v1#page=7),
+representatives $\zeta_{a,b}$ in [(3.4)–(3.6)](https://arxiv.org/pdf/1904.00179v1#page=7),
 Brown conjectured [three identities in (7.1)–(7.3)](https://arxiv.org/pdf/1904.00179v1#page=18).
 We prove them in [Theorem 9.1](mev-level-one.pdf#page=35) using the dual Brunault–Zudilin relations.
 
@@ -471,10 +471,10 @@ degree $s$. For integers $k_i\ge3$ and $s_i\ge0$, set
 
 $$
 \begin{aligned}
-\mathrm V(k;s)&=\int_0^1\beta_s(x)E_k(x)\,dx,\\
+\mathrm V(k;s)&=\int_0^1\beta_s(x)E_k(x)\thinspace dx,\\
 \mathrm V(k_1,k_2;s_1,s_2)
-&=\int_{0<x<y<1}\beta_{s_1}(x)E_{k_1}(x)\,
-  \beta_{s_2}(y)E_{k_2}(y)\,dx\,dy.
+&=\int_{0\lt x\lt y\lt 1}\beta_{s_1}(x)E_{k_1}(x)\thinspace
+  \beta_{s_2}(y)E_{k_2}(y)\thinspace dx\thinspace dy.
 \end{aligned}
 $$
 
@@ -489,7 +489,7 @@ $$
 &\quad+\beta_{s_2}(1)E_{k_2+1}(1)\mathrm V(k_1;s_1)\\
 &\quad-\beta_{s_1}(0)E_{k_1+1}(0)\mathrm V(k_2;s_2)\\
 &\quad+\int_0^1\beta_{s_1}(x)\beta_{s_2}(x)
-  \bigl(E_{k_1+1}E_{k_2}-E_{k_1}E_{k_2+1}\bigr)(x)\,dx.
+  \bigl(E_{k_1+1}E_{k_2}-E_{k_1}E_{k_2+1}\bigr)(x)\thinspace dx.
 \end{aligned}
 $$
 
@@ -499,7 +499,7 @@ We omit the term containing $s_i-1$ when $s_i=0$.
 variable. Since $\beta_0=1$ and $\beta_1(x)=x-\tfrac12$,
 
 $$
-\int_{0<x<y<1}xE_{k_1}(x)E_{k_2}(y)\,dx\,dy
+\int_{0\lt x\lt y\lt 1}xE_{k_1}(x)E_{k_2}(y)\thinspace dx\thinspace dy
 =\mathrm V(k_1,k_2;1,0)+\tfrac12\mathrm V(k_1,k_2;0,0).
 $$
 
@@ -594,8 +594,8 @@ Shuffling $A^3$ with $AB_k$ gives
 
 $$
 \begin{aligned}
-\sum_{j=1}^4 j\,\Lambda(A^j B_k A^{4-j})
-&=\frac{\Lambda(4;1)^3}{6}\,\Lambda(4,k;1,2)\\
+\sum_{j=1}^4 j\thinspace\Lambda(A^j B_k A^{4-j})
+&=\frac{\Lambda(4;1)^3}{6}\thinspace\Lambda(4,k;1,2)\\
 &=\frac{Z_3^3}{6}
 \begin{cases}
 \displaystyle\frac{Z_3}{2240}-\frac{7Z_7}{8}, & k=6,\\
@@ -657,7 +657,7 @@ The mathematical idea behind the upper bound and the overall proof strategy
 are mine.
 AI worked out all the mathematical details, made all the corrections
 and wrote the entire draft and all the code. AI also checked the
-[dimension table through weight $24$](#dimensions-through-weight-24)
+[dimension table](#dimensions-through-weight-24) through weight $24$
 with the SageMath package MultiEisenstein.
 
 In particular, I gave AI the following prompts, lightly edited here
@@ -731,7 +731,7 @@ sage: hilbert_polynomial('calM', 14)
 3*y^3*t^3 + 4*y^2*t^2 + 2*y^2*t + y*t
 ```
 
-The coefficient of $y^rt^j$ is $\dim\operatorname{gr}^C_j Q_{14,r}$.
+The coefficient of $y^rt^j$ is $\dim\mathrm{gr}^C_j\thinspace Q_{14,r}$.
 In length two, the graded pieces of degrees one and two have dimensions
 $2$ and $4$, giving $\dim Q_{14,2}=6$. Interpreting the computed ranks
 as dimensions of spaces of periods uses the [arithmetic results](#the-main-results)
